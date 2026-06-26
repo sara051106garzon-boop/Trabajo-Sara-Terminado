@@ -24,10 +24,8 @@ def get_notificaciones():
       ?severidad=urgente
     """
     try:
-        datos_token = get_jwt_identity()
-        if not datos_token:
-            return jsonify({"error": "No se pudo validar la identidad corporativa."}), 401
-
+        usuario_id = int(get_jwt_identity())
+       
         severidad = request.args.get("severidad", "").strip().lower() or None
 
         if severidad and severidad not in SEVERIDADES_VALIDAS:
@@ -66,10 +64,8 @@ def get_resumen_notificaciones():
     Retorna conteo por severidad. Útil para los badges/contadores en la UI.
     """
     try:
-        datos_token = get_jwt_identity()
-        if not datos_token:
-            return jsonify({"error": "No se pudo validar la identidad corporativa."}), 401
-
+        usuario_id = int(get_jwt_identity())
+        
         total = Alerta.query.count()
         urgentes = Alerta.query.filter_by(severidad="urgente").count()
         advertencias = Alerta.query.filter_by(severidad="advertencia").count()

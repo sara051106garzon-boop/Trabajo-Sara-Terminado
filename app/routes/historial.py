@@ -24,11 +24,7 @@ def get_historial():
       ?mes=6&anio=2025
     """
     try:
-        datos_token = get_jwt_identity()
-        if not datos_token:
-            return jsonify({"error": "No se pudo validar la identidad corporativa."}), 401
-
-        usuario_id = datos_token.get("id")
+        usuario_id = int(get_jwt_identity())
 
         # Obtener IDs de vehículos del empleado
         vehiculos = Vehiculo.query.filter_by(usuario_id=usuario_id).all()

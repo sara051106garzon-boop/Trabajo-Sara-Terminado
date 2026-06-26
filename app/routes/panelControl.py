@@ -27,12 +27,8 @@ def get_panel():
     - Cantidad de alertas urgentes activas
     """
     try:
-        datos_token = get_jwt_identity()
-        if not datos_token:
-            return jsonify({"error": "No se pudo validar la identidad corporativa."}), 401
-
-        usuario_id = datos_token.get("id")
-
+        usuario_id = int(get_jwt_identity())
+        
         # Vehículos del empleado
         vehiculos = Vehiculo.query.filter_by(usuario_id=usuario_id).all()
         ids_vehiculos = [v.id for v in vehiculos]

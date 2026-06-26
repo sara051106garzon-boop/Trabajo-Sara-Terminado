@@ -22,10 +22,8 @@ def get_disponibilidad():
     El frontend usa esta info para mostrar el semáforo (verde / amarillo / rojo).
     """
     try:
-        datos_token = get_jwt_identity()
-        if not datos_token:
-            return jsonify({"error": "No se pudo validar la identidad corporativa."}), 401
-
+        usuario_id = int(get_jwt_identity())
+        
         celdas = Celda.query.all()
 
         # Agrupar por tipo de celda
